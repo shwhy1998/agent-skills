@@ -28,8 +28,10 @@ $env:SIYUAN_TOKEN = [Environment]::GetEnvironmentVariable('SIYUAN_TOKEN', 'User'
 
 ## Knowledge Base Structure
 
-- Follow the user's existing notebook hierarchy. By default, keep it clean and flat with two levels: `/Topic/Document Title` (for example, `/Networking/VPN Setup and Troubleshooting`).
-- Treat top-level topic documents as folders (in SiYuan, every document can hold child documents).
+- Follow the user's existing notebook hierarchy, organizing strictly by ownership: `/System-or-Platform/Software-or-Plugin/Subtopic` (for example, `/Platform/App-Name/Feature`).
+- Keep child document titles ultra-short and path-scoped; avoid repeating parent context or filler words when the path already provides it.
+- Treat parent/topic documents as **hub pages** (concise system/topic overview + clickable `((child-doc-id "Title"))` navigation list), not empty folders. Whenever adding a new child document, keep the parent hub page's navigation list in sync.
+- Never overwrite a custom icon already set on an existing document.
 - Do not introduce numbered folder taxonomies or inbox rituals unless explicitly requested.
 - Before creating a new topic or document, query existing notebooks and document paths (`lsNotebooks` + `SELECT box, hpath, content FROM blocks WHERE type='d'`) so new notes land in the right place without duplicates.
 
@@ -37,7 +39,8 @@ $env:SIYUAN_TOKEN = [Environment]::GetEnvironmentVariable('SIYUAN_TOKEN', 'User'
 
 Use native SiYuan features whenever they improve scannability or retrieval:
 
-- **Document Attributes (`setBlockAttrs`)**: Set `icon` (Unicode emoji hex, e.g., `1f510` for security, `1f310` for networking), `alias` (comma-separated search aliases so `Ctrl+P` finds the note by short keywords), `bookmark` (e.g., `Troubleshooting`, `Reference`), and `custom-*` metadata (e.g., `custom-category`, `custom-verified`).
+- **Memo / Cheat-Sheet Default for Familiar Tools**: When documenting tools the user already operates, prefer concise memo/cheat-sheet layout (key paths/ports, copy-paste configs/rules, critical gotchas in Callouts, quick commands) over beginner tutorials.
+- **Document Attributes (`setBlockAttrs`)**: Set `icon` (Unicode emoji hex, e.g., `1f510` for security, `1f310` for networking, only when no custom icon is set), `alias` (comma-separated search aliases so `Ctrl+P` finds the note by short keywords), `bookmark` (e.g., `Reference`, `Memo`), and `custom-*` metadata (e.g., `custom-category`, `custom-verified`).
 - **Tags**: Wrap tags with `#` on both sides with surrounding spaces (for example, `#Topic# #Guide# #Troubleshooting#`).
 - **Native Callouts**: Use GitHub/Obsidian-style Callout blocks (`> [!NOTE]`, `> [!TIP]`, `> [!IMPORTANT]`, `> [!WARNING]`, `> [!CAUTION]`) for warnings, caveats, and prerequisites.
 - **Mermaid Diagrams**: Use fenced `mermaid` blocks for topologies, architecture flows, and troubleshooting decision trees. Quote node labels containing parentheses, brackets, or colons.
