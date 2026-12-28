@@ -32,6 +32,7 @@ $env:SIYUAN_TOKEN = [Environment]::GetEnvironmentVariable('SIYUAN_TOKEN', 'User'
 - Keep child document titles ultra-short and path-scoped; avoid repeating parent context or filler words when the path already provides it.
 - Treat parent/topic documents as human-facing **hub pages** (real system/topic overview, user's quick entry points, clickable `((child-doc-id "Title"))` navigation cards, and optional topology diagram) rather than empty folders. Never put AI agent internal rules onto user-facing pages.
 - Whenever adding a new child document, keep the parent hub page's navigation list in sync.
+- Keep top-level topics independent. Limit navigation and block references to the same top-level tree unless the owner explicitly requests a cross-topic link. Check both directions, including tables and footers.
 - Preserve document and block IDs, custom icons, user attributes and folds. Edit the smallest affected block in place. Never clear children to refresh a page. When renaming, keep useful old search terms as aliases and review static reference labels.
 - Before creating a new topic or document, query existing notebooks and document paths (`lsNotebooks` + `SELECT box, hpath, content FROM blocks WHERE type='d'`) so new notes land in the right place without duplicates.
 
